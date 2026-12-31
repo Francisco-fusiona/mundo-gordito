@@ -1446,7 +1446,7 @@ function runWin(){
 function runLost(){
   $('rTitle').textContent='¡Te alcanzaron los mapaches!';$('rStars').innerHTML='';
   $('rImg').src='assets/susto.jpg';$('rWho').textContent='El Gordito';
-  $('rTxt').textContent='¡Uy! Casi alcanzamos a Chenchito. Recuerda: las vallas se brincan y a los mapaches se les esquiva.';
+  $('rTxt').textContent='¡Uy! Casi, Chenchito. Recuerda: las vallas se brincan y a los mapaches se les esquiva.';
   $('rInfo').innerHTML=rBoss?`Recuperaste <b>${rBags}</b> de ${rBagGoal} bolsas`:`Llegaste a <b>${Math.floor(rDist)}</b> de ${rGoal} m`;
   setBtns([['🔁 REINTENTAR',()=>startRun(rRound)],['🗺️ Mapa',goMap,1]]);show('result');setTimeout(()=>voz('nopasa'),400);
 }
