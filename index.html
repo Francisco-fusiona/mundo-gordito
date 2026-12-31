@@ -1280,7 +1280,7 @@ const RUN_ST=[
  {img:'chen_corre',who:'Chenchito (Verity) 😉',txt:'¡Ahora más rápido! Brinca las vallas con SALTA, pero a los mapaches… ¡esquívalos!'},
  {img:'mapaches',who:'Chenchito (Verity) 😉',txt:'¡Ahí va el Rey Mapache 👑 tirando las bolsas de papitas! Recupéralas todas antes de que se escape.'}
 ];
-const RUN_WIN=['¡Qué piernas, Chenchito!','¡Ni un mapache te alcanzó!','¡Así se corre por el barrio!'];
+const RUN_WIN=['¡Qué piernas! ¡Ni un mapache nos alcanzó!','¡Corres más rápido que mis lentes, amigo!','¡Así se corre por el barrio!'];
 const IMG2={};['calle','mapache_run','chen_corre'].forEach(k=>{IMG2[k]=new Image();IMG2[k].src='assets/'+k+(k==='mapache_run'?'.png':'.jpg')});
 const rc=$('rc'),rctx=rc.getContext('2d');
 let rW=360,rH=640,rDpr=1,rState='idle',rStateT=0,rRound=0,rObjs=[],rSpeed=14,rDist=0,rGoal=500,rLives=3,rMaxLives=3,rHits=0,rCoins=0,rInv=0,rLane=0,rPx=0,rJh=0,rJv=0,rT=0,rSpawnD=0,rCoinD=0,rBags=0,rBagGoal=0,rBoss=null,rPrev='play';
@@ -1446,7 +1446,7 @@ function runWin(){
 function runLost(){
   $('rTitle').textContent='¡Te alcanzaron los mapaches!';$('rStars').innerHTML='';
   $('rImg').src='assets/susto.jpg';$('rWho').textContent='El Gordito';
-  $('rTxt').textContent='¡Uy! Casi, Chenchito. Recuerda: las vallas se brincan y a los mapaches se les esquiva.';
+  $('rTxt').textContent='¡Uy! Casi alcanzamos a Chenchito. Recuerda: las vallas se brincan y a los mapaches se les esquiva.';
   $('rInfo').innerHTML=rBoss?`Recuperaste <b>${rBags}</b> de ${rBagGoal} bolsas`:`Llegaste a <b>${Math.floor(rDist)}</b> de ${rGoal} m`;
   setBtns([['🔁 REINTENTAR',()=>startRun(rRound)],['🗺️ Mapa',goMap,1]]);show('result');setTimeout(()=>voz('nopasa'),400);
 }
