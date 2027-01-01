@@ -1547,7 +1547,7 @@ function openCook(r){
 }
 function startCook(r){
   kRound=r;const d=prog.diff;kServed=0;kStrikes=0;kTips=0;kMax=d===0?4:3;kLives=kMax;
-  kGoal=r===2?3:[[4,5,6],[6,7,8]][r][d];kBeto=[3,2,1][d]+(r===2?1:0);kOrder=null;kLastCust=-1;
+  kGoal=r===2?[4,5,6][d]:[[6,7,8],[8,9,10]][r][d];kBeto=[4,3,2][d]+(r===2?1:0);kOrder=null;kLastCust=-1;
   $('kStageN').textContent=r===2?'👑':(r+1);$('kPlate').innerHTML='';$('kOrder').innerHTML='';$('kCust').classList.remove('in');
   song.pause();Music.stop();show('cook');kState='ready';kNextT=1.2;kMsg('¡Abrimos el puesto!');voz('vamos');
   setTimeout(()=>Music.start(d===2?140:124),300);kRender();
