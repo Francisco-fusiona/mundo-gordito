@@ -777,8 +777,9 @@ function setBtns(list){const r=$('rBtns');r.innerHTML='';list.forEach(([t,f,sec]
 
 /* =================== TROFEO Y DIPLOMA =================== */
 let trophyDiff=0;
+let trophySeason=1;
 function showTrophy(d,unlocked){
-  trophyDiff=d;
+  trophyDiff=d;trophySeason=1;
   playVideo('assets/final.mp4','assets/fiesta.jpg',()=>{
     show('trofeo');voz('campeon',()=>{if($('trofeo').classList.contains('on'))jingle(()=>{if($('trofeo').classList.contains('on'))Music.start(118)})});
     const D_=DIFFS[d];
@@ -787,6 +788,16 @@ function showTrophy(d,unlocked){
     $('dipImg').style.display='none';$('dipNote').style.display='none';$('dipDl').style.display='none';$('dipForm').style.display='flex';
     $('unlockNote').innerHTML=unlocked?`🔓 ¡Desbloqueaste el modo <b>${DIFFS[d+1].e} ${DIFFS[d+1].n}</b>!`:'';
   });
+}
+function showTrophy2(d){
+  trophyDiff=d;trophySeason=2;let unlocked=false;
+  if(d===prog.maxDiff&&d<2){prog.maxDiff=d+1;unlocked=true;save()}
+  show('trofeo');voz('campeon',()=>{if($('trofeo').classList.contains('on'))jingle(()=>{if($('trofeo').classList.contains('on'))Music.start(118)})});
+  const D_=DIFFS[d];
+  $('tTitle').textContent='¡TEMPORADA 2 COMPLETADA! '+D_.m;
+  $('tTxt').textContent='¡Lo lograste! Corriste con Chenchito, cocinaste con Beto y Tito y le ganaste al Rey Mapache en Las 5 del Día. Pon tu nombre y te hago tu diploma para que se lo mandes al Gordito.';
+  $('dipImg').style.display='none';$('dipNote').style.display='none';$('dipDl').style.display='none';$('dipForm').style.display='flex';
+  $('unlockNote').innerHTML=unlocked?`🔓 ¡Desbloqueaste el modo <b>${DIFFS[d+1].e} ${DIFFS[d+1].n}</b>!`:'';
 }
 $('bTMap').onclick=()=>goMap();
 $('bDip').onclick=async()=>{
@@ -800,17 +811,19 @@ $('bDip').onclick=async()=>{
     g.lineWidth=size*.2;g.strokeStyle='#2a0808';g.strokeText(s,W/2+5,y+5);g.lineWidth=size*.14;g.strokeStyle='#d61f1f';g.strokeText(s,W/2,y);g.fillStyle=fill;g.fillText(s,W/2,y)};
   const txt=(s,y,size,col='#3a2470',w='900')=>{g.font=`${w} ${size}px Nunito,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,W/2,y)};
   big('DIPLOMA',170,130);
-  txt('EL MUNDO DEL GORDITO',275,44,'#d61f1f');
+  txt(trophySeason===2?'EL MUNDO DEL GORDITO · TEMPORADA 2':'EL MUNDO DEL GORDITO',275,44,'#d61f1f');
   txt('Se otorga con mucho orgullo a',360,36);
   let fs=110;g.font=`${fs}px 'Luckiest Guy'`;while(g.measureText(name).width>W-200&&fs>50){fs-=6;g.font=`${fs}px 'Luckiest Guy'`}
   big(name,470,fs,'#ffffff');
-  txt('por recuperar las botanas del barrio',580,38);
-  txt('y rescatar a Candy de los Mapaches Botaneros',630,36);
-  const D_=DIFFS[trophyDiff],nb=9,st=prog.st[trophyDiff].reduce((a,b)=>a+b,0);
+  const S2=trophySeason===2;
+  if(S2){txt('por correr con Chenchito, cocinar con Beto y Tito',580,36);txt('y ganarle al Rey Mapache en Las 5 del Día',630,36)}
+  else{txt('por recuperar las botanas del barrio',580,38);txt('y rescatar a Candy de los Mapaches Botaneros',630,36)}
+  const D_=DIFFS[trophyDiff],nb=9,st=(S2?prog.st2:prog.st)[trophyDiff].reduce((a,b)=>a+b,0);
   txt(`${D_.m} Trofeo de ${D_.trophy} · Modo ${D_.n}`,715,40,'#b3530a');
   txt(`⭐ ${st} de ${nb*3} estrellas`,775,40,'#b3530a');
   const pic=(im,x,y,s)=>{g.save();g.beginPath();g.roundRect?g.roundRect(x,y,s,s,40):g.rect(x,y,s,s);g.clip();g.drawImage(im,x,y,s,s);g.restore();g.lineWidth=10;g.strokeStyle='#ffd21f';g.beginPath();g.roundRect?g.roundRect(x,y,s,s,40):g.rect(x,y,s,s);g.stroke()};
-  pic(IMG.gordito,120,830,380);pic(IMG.trofeo,580,830,380);
+  const picC=(im,x,y,sz,fy)=>{const iw=im.naturalWidth||1,ih=im.naturalHeight||1,m=Math.min(iw,ih),sx=(iw-m)/2,sy=(ih-m)*fy;g.save();g.beginPath();g.roundRect?g.roundRect(x,y,sz,sz,40):g.rect(x,y,sz,sz);g.clip();g.drawImage(im,sx,sy,m,m,x,y,sz,sz);g.restore();g.lineWidth=10;g.strokeStyle='#ffd21f';g.beginPath();g.roundRect?g.roundRect(x,y,sz,sz,40):g.rect(x,y,sz,sz);g.stroke()};
+  if(S2){picC(IMG2.chen_corre,120,830,380,.62);picC(IMG2.beto_tito_puesto,580,830,380,.35)}else{pic(IMG.gordito,120,830,380);pic(IMG.trofeo,580,830,380)}
   const f=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
   txt(f+' · Chenchito (Verity) 😉',1250,30,'#7a6a9a','700');
   txt('@ungorditodecuidado · Hecho por Fusiona App',1290,28,'#7a6a9a','700');
@@ -1349,7 +1362,7 @@ const RUN_ST=[
  {img:'mapaches',who:'Chenchito (Verity) 😉',txt:'¡Ahí va el Rey Mapache 👑 tirando las bolsas de papitas! Recupéralas todas antes de que se escape.'}
 ];
 const RUN_WIN=['¡Qué piernas! ¡Ni un mapache nos alcanzó!','¡Corres más rápido que mis lentes, amigo!','¡Así se corre por el barrio!'];
-const IMG2={};['calle','mapache_run','chen_corre'].forEach(k=>{IMG2[k]=new Image();IMG2[k].src='assets/'+k+(k==='mapache_run'?'.png':'.jpg')});
+const IMG2={};['calle','mapache_run','chen_corre','beto_tito_puesto'].forEach(k=>{IMG2[k]=new Image();IMG2[k].src='assets/'+k+(k==='mapache_run'?'.png':'.jpg')});
 const rc=$('rc'),rctx=rc.getContext('2d');
 let rW=360,rH=640,rDpr=1,rState='idle',rStateT=0,rRound=0,rObjs=[],rSpeed=14,rDist=0,rGoal=500,rLives=3,rMaxLives=3,rHits=0,rCoins=0,rInv=0,rLane=0,rPx=0,rJh=0,rJv=0,rT=0,rSpawnD=0,rCoinD=0,rBags=0,rBagGoal=0,rBoss=null,rPrev='play';
 const RZ0=5,RSPAWN=55,RH=.36,RYP=.86,RLANE=.25;
@@ -1809,7 +1822,7 @@ function quizEnd(){
   $('rStars').innerHTML='';$('rImg').src='assets/noticia.jpg';$('rWho').textContent='Francisco';
   $('rTxt').textContent=r===2?'¡Le ganaste al Rey Mapache y terminaste la Temporada 2! Gracias por ver Las 5 del Día. ¡Nos vemos en la Temporada 3!':['¡Qué bien informado estás! Así da gusto hacer el noticiero.','¡Excelente emisión! Ya eres todo un experto.'][r];
   $('rInfo').innerHTML=r===2?`Tú <b>${qOk}</b> – <b>${qMap}</b> Rey Mapache`:`Contestaste bien <b>${qOk}</b> de ${n}`;
-  const b=[];if(r<2)b.push(['SIGUE CHENCHITO ▶',()=>openRun(r+1)]);b.push(['🔁 Repetir',()=>startQuiz(r),r<2?1:0],['🗺️ Mapa',goMap,1]);setBtns(b);
+  const b=[];if(r<2)b.push(['SIGUE CHENCHITO ▶',()=>openRun(r+1)]);else b.push(['🎓 ¡MI DIPLOMA!',()=>showTrophy2(d)]);b.push(['🔁 Repetir',()=>startQuiz(r),1],['🗺️ Mapa',goMap,1]);setBtns(b);
   show('result');for(let k=0;k<s;k++)setTimeout(()=>{$('rStars').innerHTML=stars(k+1);sfx.star()},400+k*350);setTimeout(r===2?()=>voz('campeon'):vozEso,450+s*350);
 }
 $('qHelp').onclick=qHelpUse;$('qNext').onclick=qNext;
