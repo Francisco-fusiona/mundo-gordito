@@ -137,6 +137,29 @@ canvas#c{display:block;touch-action:none;border-radius:10px;box-shadow:0 0 0 2px
 #rpad .pb{font-size:30px;border-width:3px;border-radius:18px}#rj{grid-column:4;font-size:22px!important;border-radius:50%!important}
 img[src$="chen_corre.jpg"]{object-position:50% 80%}
 .t2h{font-family:'Luckiest Guy',system-ui;color:#ffd21f;font-size:20px;letter-spacing:1px;margin-top:8px}
+#kHud{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:13px;white-space:nowrap;gap:6px;padding:0 4px}
+#kScene{position:relative;width:100%;max-width:520px;height:min(44vh,400px);border-radius:16px;overflow:hidden;background:#c98a4b url(assets/cocina.jpg) center 35%/cover;flex:none}
+#kCust{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:center;gap:2px;transform:translateX(-140%);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+#kCust.in{transform:none}
+#kCustImg{width:min(24vw,96px);height:min(24vw,96px);border-radius:50%;object-fit:cover;border:4px solid #ffd21f;background:#f3e3c3;box-shadow:0 4px 12px #0007}
+#kCustName{background:#1a1035cc;color:#fff;font-weight:900;font-size:12px;padding:2px 8px;border-radius:8px}
+#kBubble{position:absolute;left:min(28vw,118px);top:14px;right:10px;background:#fff;border-radius:16px;padding:8px 10px;box-shadow:0 4px 12px #0006}
+#kOrder{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:40px}
+#kOrder b{color:#8a1010;font-size:18px}
+.ko{position:relative;font-size:30px;line-height:1}.ko.ok{opacity:.35}.ko i{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:16px;color:#1b8a3a;font-weight:900;opacity:1}
+#kPatW{position:absolute;left:10px;right:10px;top:min(34vw,140px);height:22px;background:#1a1035aa;border-radius:11px;overflow:hidden}
+#kPatBar{height:100%;width:100%;background:#2ecc71;transition:width .1s linear}#kPatBar.low{background:#ff5a3c}
+#kPatTxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:13px;text-shadow:0 1px 2px #000}
+#kPlate{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);min-width:150px;height:62px;border-radius:50%;background:radial-gradient(#fff,#e8e8e8 60%,#cfcfcf);box-shadow:0 6px 0 #0004;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:0 14px;font-size:28px;gap:0}
+#kPlate span{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(1.8)}to{transform:scale(1)}}
+#kMsg{position:absolute;left:50%;bottom:30%;transform:translate(-50%,10px);background:#ffd21f;color:#8a1010;font-family:'Luckiest Guy',system-ui;font-size:18px;padding:6px 14px;border-radius:12px;opacity:0;transition:.2s;white-space:nowrap;box-shadow:0 4px 0 #b3830a}
+#kMsg.on{opacity:1;transform:translate(-50%,0)}
+#kPauseOv{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(12,7,32,.86);gap:12px}
+#kIng{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:520px}
+.kb{background:#fff8e6;border:3px solid #ffd21f;border-radius:16px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;touch-action:none;min-height:64px;box-shadow:0 4px 0 #b3830a}
+.kb span{font-size:30px;line-height:1.1}.kb small{font-size:11px;font-weight:900;color:#5b2b0a}.kb.on{transform:translateY(3px);box-shadow:0 1px 0 #b3830a}
+#kTools{display:flex;gap:10px;width:100%;max-width:520px}#kTools .btn{flex:1;font-size:17px;padding:11px 8px}#kBeto:disabled{opacity:.45}
 #pauseOv{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(12,7,32,.86);border-radius:10px;gap:12px}
 #pad{display:grid;gap:8px;touch-action:none;width:100%;max-width:440px;justify-content:center;align-items:stretch}
 #pad .pb{font-size:32px;border-width:3px;border-radius:18px}
@@ -253,6 +276,21 @@ input.name{font-family:inherit;font-weight:900;font-size:18px;padding:12px 14px;
   <div id="rBarW"><div id="rBar"></div></div>
   <div id="rStage"><canvas id="rc"></canvas><div id="rPauseOv"><div class="t" style="font-size:30px">Pausa</div><div class="note">Chenchito se amarra las agujetas 👟</div><button class="btn" id="rRes">SEGUIR</button><button class="btn sec" id="rQuit">Salir al mapa</button></div></div>
   <div id="rpad"><button class="pb" id="rl" aria-label="Carril izquierdo">◀</button><button class="pb" id="rr" aria-label="Carril derecho">▶</button><button class="pb" id="rj">SALTA</button></div>
+</section>
+
+<!-- COCINA (TEMPORADA 2) -->
+<section class="screen" id="cook">
+  <div id="kHud"><span>Ronda <b id="kStageN">1</b></span><span id="kLives"></span><span id="kServedTxt"></span><span id="kTipsTxt"></span><span><button class="mini" id="mute6">🔊</button> <button class="mini dev" id="skip5" style="display:none">⏭</button> <button class="mini" id="kPause">⏸</button></span></div>
+  <div id="kScene">
+    <div id="kCust"><img id="kCustImg" alt=""><span id="kCustName"></span></div>
+    <div id="kBubble"><div id="kOrder"></div></div>
+    <div id="kPatW"><div id="kPatBar"></div><div id="kPatTxt"></div></div>
+    <div id="kPlate"></div>
+    <div id="kMsg"></div>
+    <div id="kPauseOv"><div class="t" style="font-size:30px">Pausa</div><div class="note">Tito está en su partida de videojuegos 🎮</div><button class="btn" id="kRes">SEGUIR</button><button class="btn sec" id="kQuit">Salir al mapa</button></div>
+  </div>
+  <div id="kIng"></div>
+  <div id="kTools"><button class="btn" id="kBeto">🎮 Tito ayuda</button><button class="btn sec" id="kTrash">🗑 Plato nuevo</button></div>
 </section>
 
 <!-- RESULTADO -->
@@ -485,13 +523,14 @@ function guiaHTML(w){const play=(prog.ctrl||'play')==='play';const r=(k,t)=>'<di
  if(w===0||w===undefined){h+='<div class="gsec">🐶 Laberinto (Canelita)</div>'+r('▲ ◀ ▼ ▶','Toca una flecha <b>una vez</b> y el Gordito camina solo hacia allá. No tienes que dejarla apretada.')+r('👆 deslizar','También puedes deslizar el dedo sobre el laberinto.')+r('❚❚',play?'El botón redondo pone <b>pausa</b>.':'El botón de arriba pone <b>pausa</b>.')+'<div class="gm">Cómete todos los puntitos y esquiva a los mapaches 🦝. Los premios 🦴 🍦 ❤️ te ayudan.</div>'}
  if(w===1||w===undefined){h+='<div class="gsec">🐱 Cuaderno (Melito)</div>'+r('👆 tocar','Toca la respuesta correcta. Si fallas, Chenchito te explica y sigues.')}
  if(w===2||w===undefined){h+='<div class="gsec">😺 Escaleras (Candy)</div>'+r('◀ ▶','<b>Déjalo apretado</b> para caminar.')+r('▲ ▼','Párate frente a una escalera y sube o baja.')+r('SALTA','Brinca los barriles que ruedan.')+'<div class="gm">Llega hasta arriba con Candy. La bandera 🚩 guarda tu avance.</div>'}
+ if(w===4||(w===undefined&&t2Visible())){h+='<div class="gsec">🌭 Cocina (Beto y Tito)</div>'+r('🥖 🌭','Toca <b>primero el pan</b>: bolillo para torta o hot dog.')+r('🧀 🍅 🥑','Luego pon lo que dice el globito del cliente, en el orden que quieras.')+r('🎮','El control de Tito pone un ingrediente por ti.')+'<div class="gm">Si la barra ⏳ se acaba, el cliente se va sin comer. ¡Atiende rápido!</div>'}
  if(w===3||(w===undefined&&t2Visible())){h+='<div class="gsec">🏃 Carrera (Chenchito)</div>'+r('◀ ▶','Cambia de carril. También puedes deslizar el dedo a los lados.')+r('SALTA','Brinca las <b>vallas</b> rojas y blancas (o desliza hacia arriba).')+'<div class="gm">A los mapaches 🦝 no se les brinca: ¡esquívalos! Junta estrellas ⭐ y llega a la meta.</div>'}
  h+='<div class="note" style="color:#6b4b2a">¿Prefieres otros botones? En el mapa toca <b>🎮 Controles</b> para cambiar entre Play y Atari.</div>';return h}
 let guiaNext=null;
 function showGuia(w,next){$('gBody').innerHTML=guiaHTML(w);guiaNext=next||null;$('guia').classList.add('on')}
 $('gOk').onclick=()=>{$('guia').classList.remove('on');sfx.star();const f=guiaNext;guiaNext=null;if(f)f()};
 $('bGuia').onclick=()=>showGuia();
-function goStage(){if(curWorld===3){startRun(curRound);return}if(curWorld===0)startStage(curStage);else if(curWorld===1)startCuaderno(curStage);else startPlat(curStage)}
+function goStage(){if(curWorld===3){startRun(curRound);return}if(curWorld===4){startCook(curRound);return}if(curWorld===0)startStage(curStage);else if(curWorld===1)startCuaderno(curStage);else startPlat(curStage)}
 $('dGo').onclick=()=>{$('dVid').pause();initAudio();prog.g=prog.g||{};if(curWorld!==1&&!prog.g[curWorld]){prog.g[curWorld]=1;save();showGuia(curWorld,goStage)}else goStage()};
 
 /* =================== MOTOR DEL LABERINTO =================== */
@@ -1438,9 +1477,9 @@ function runWin(){
   prog.st2[d][r]=Math.max(prog.st2[d][r],s);save();
   $('rTitle').textContent=r===2?'¡Le ganaste al Rey Mapache!':'¡Ronda '+(r+1)+' completada!';
   $('rStars').innerHTML='';$('rImg').src='assets/chen_corre.jpg';$('rWho').textContent='Chenchito (Verity) 😉';
-  $('rTxt').textContent=r===2?'¡Recuperamos las papitas! Muy pronto: la Cocina Loca de Beto y Tito 🍔':RUN_WIN[r%3];
+  $('rTxt').textContent=r===2?'¡Recuperamos las papitas! Pero el Rey Mapache se fue al puesto de Beto y Tito… ¡vamos! 🍔':RUN_WIN[r%3];
   $('rInfo').innerHTML=`⭐ Estrellas juntadas: <b>${rCoins}</b> · Golpes: <b>${rHits}</b>`;
-  const b=[];if(r<2)b.push(['SIGUIENTE RONDA ▶',()=>openRun(r+1)]);b.push(['🔁 Repetir',()=>startRun(r),r<2?1:0],['🗺️ Mapa',goMap,1]);setBtns(b);
+  setBtns([['SIGUE BETO Y TITO ▶',()=>openCook(r)],['🔁 Repetir',()=>startRun(r),1],['🗺️ Mapa',goMap,1]]);
   show('result');for(let k=0;k<s;k++)setTimeout(()=>{$('rStars').innerHTML=stars(k+1);sfx.star()},400+k*350);setTimeout(vozEso,450+s*350);
 }
 function runLost(){
@@ -1475,14 +1514,141 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&(rState===
 function renderT2(){
   if(!t2Visible())return;const d=prog.diff,w=$('worlds');
   const h=document.createElement('div');h.className='t2h';h.textContent='⭐ TEMPORADA 2 · ¡NUEVO!';w.appendChild(h);
-  const c=document.createElement('div');c.className='card';
-  c.innerHTML=`<img class="thumb" src="assets/chen_corre.jpg" alt=""><div style="flex:1"><h3>Chenchito · La Carrera</h3><p>Mundo 4 · Corre por el barrio 🏃 · ${DIFFS[d].e} ${DIFFS[d].n}</p><div class="stages"></div></div>`;
-  w.appendChild(c);const sts=c.querySelector('.stages');
-  for(let r=0;r<3;r++){const op=prog.dev||r===0||prog.st2[d][r-1]>0,s=prog.st2[d][r];
-    const b=document.createElement('button');b.className='sb'+(op?'':' lock');
-    b.innerHTML=`${r===2?'👑':r+1}<small>${op?('★'.repeat(s)+'☆'.repeat(3-s)):'🔒'}</small>`;
-    if(op)b.onclick=()=>{initAudio();openRun(r)};sts.appendChild(b)}
+  const T2W=[{pic:'chen_corre',name:'Chenchito · La Carrera',sub:'Mundo 4 · Corre por el barrio 🏃',open:openRun},{pic:'beto_tito_puesto',name:'Beto y Tito · La Cocina Loca',sub:'Mundo 5 · Arma los pedidos 🌭',open:openCook}];
+  const st=prog.st2[d],isOp=k=>prog.dev||k===0||(k<3?st[k+2]>0:st[k-3]>0);
+  T2W.forEach((W,wi)=>{
+    const c=document.createElement('div');const op0=isOp(wi*3);c.className='card'+(op0?'':' off');
+    c.innerHTML=`<img class="thumb" src="assets/${W.pic}.jpg" alt="" style="object-position:50% 70%"><div style="flex:1"><h3>${W.name}</h3><p>${W.sub} · ${DIFFS[d].e} ${DIFFS[d].n}</p><div class="stages"></div>${op0?'':'<p style="color:#ffd21f;font-weight:900;margin-top:6px">🔒 Pasa la ronda 1 de Chenchito</p>'}</div>`;
+    w.appendChild(c);const sts=c.querySelector('.stages');
+    for(let r=0;r<3;r++){const k=wi*3+r,op=isOp(k),s=st[k];
+      const b=document.createElement('button');b.className='sb'+(op?'':' lock');
+      b.innerHTML=`${r===2?'👑':r+1}<small>${op?('★'.repeat(s)+'☆'.repeat(3-s)):'🔒'}</small>`;
+      if(op)b.onclick=()=>{initAudio();W.open(r)};sts.appendChild(b)}
+  });
 }
+
+/* =================== MUNDO 5: LA COCINA LOCA =================== */
+const COOK_ST=[
+ {img:'beto_tito_puesto',who:'Beto',txt:'¡Bienvenido al puesto de Beto y Tito! Yo apunto los pedidos y tú armas las tortas y los hot dogs. ¡Primero el pan!'},
+ {img:'beto_tito_puesto',who:'Tito',txt:'¡Ya se corrió la voz y viene mucha gente! Si te atoras, aprieta mi control 🎮 y te ayudo con un ingrediente.'},
+ {img:'mapaches',who:'Beto',txt:'¡Llegó el Rey Mapache 👑 con un pedido gigante! Y ojo… le gusta cambiar de opinión a medio pedido.'}
+];
+const ING=[['bolillo','🥖','Bolillo'],['hotdog','🌭','Hot dog'],['queso','🧀','Queso'],['jitomate','🍅','Jitomate'],['aguacate','🥑','Aguacate'],['cebolla','🧅','Cebolla'],['chile','🌶️','Chile'],['tocino','🥓','Tocino']];
+const ING_E=Object.fromEntries(ING.map(([k,e])=>[k,e])),ING_N=Object.fromEntries(ING.map(([k,,n])=>[k,n]));
+const TOPS=['queso','jitomate','aguacate','cebolla','chile','tocino'];
+const CUSTS=[['canelita','Canelita'],['melito','Melito'],['candy','Candy'],['gordito','El Gordito'],['fifi','Fifi'],['doggie','Doggie']];
+const COOK_WIN=['¡Ese cliente se fue chupándose los dedos!','¡Eres el mejor cocinero del barrio!','¡Tito ya quiere contratarte!'];
+let kState='idle',kPrev='play',kRound=0,kOrder=null,kServed=0,kGoal=5,kLives=3,kMax=3,kStrikes=0,kBeto=3,kPat=0,kPatMax=1,kTips=0,kMsgT=0,kLastCust=-1,kNextT=0,kSwapped=false;
+function openCook(r){
+  curWorld=4;curRound=r;const s=COOK_ST[r];
+  $('dTitle').textContent=(r===2?'Ronda 3 · ¡Jefe! 👑':'Ronda '+(r+1))+' · Beto y Tito';
+  $('dVid').pause();$('dVid').style.display='none';const im=$('dImg');im.style.display='';im.className='a-flota';
+  im.src='assets/'+s.img+'.jpg';$('dWho').textContent=s.who;$('dTxt').textContent=s.txt;show('dialogo');
+}
+function startCook(r){
+  kRound=r;const d=prog.diff;kServed=0;kStrikes=0;kTips=0;kMax=d===0?4:3;kLives=kMax;
+  kGoal=r===2?3:[[4,5,6],[6,7,8]][r][d];kBeto=[3,2,1][d]+(r===2?1:0);kOrder=null;kLastCust=-1;
+  $('kStageN').textContent=r===2?'👑':(r+1);$('kPlate').innerHTML='';$('kOrder').innerHTML='';$('kCust').classList.remove('in');
+  song.pause();Music.stop();show('cook');kState='ready';kNextT=1.2;kMsg('¡Abrimos el puesto!');voz('vamos');
+  setTimeout(()=>Music.start(d===2?140:124),300);kRender();
+}
+function kMsg(t){const m=$('kMsg');m.textContent=t;m.classList.add('on');kMsgT=1.6}
+function newOrder(){
+  const d=prog.diff,r=kRound,boss=r===2;
+  const base=Math.random()<.5?'bolillo':'hotdog';
+  const n=boss?5+(d>0?1:0):r===0?2+(Math.random()<.3+d*.2?1:0):3+(Math.random()<.3+d*.2?1:0);
+  const tops=TOPS.slice().sort(()=>Math.random()-.5).slice(0,Math.min(n,TOPS.length));
+  let ci;if(boss)ci=-1;else{do{ci=Math.floor(Math.random()*CUSTS.length)}while(ci===kLastCust);kLastCust=ci}
+  kOrder={base,tops,got:[],hasBase:false,ci};kSwapped=false;
+  kPatMax=([19,16,13][d]+tops.length*2.2)*(boss?.9:1)-r*.8;kPat=kPatMax;
+  const img=boss?'mapaches':CUSTS[ci][0],name=boss?'Rey Mapache 👑':CUSTS[ci][1];
+  $('kCustImg').src='assets/'+img+'.jpg';$('kCustName').textContent=name;
+  const c=$('kCust');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
+  $('kPlate').innerHTML='';kState='play';kRender();
+  kMsg(boss?'¡Quiero TODO, rápido!':(base==='bolillo'?'¡Una torta, porfa!':'¡Un hot dog, porfa!'));
+}
+function kRender(){
+  const o=kOrder,el=$('kOrder');
+  if(!o){el.innerHTML='';return}
+  const it=(k,done)=>`<span class="ko${done?' ok':''}" aria-label="${ING_N[k]}${done?' listo':''}">${ING_E[k]}${done?'<i>✔</i>':''}</span>`;
+  el.innerHTML=it(o.base,o.hasBase)+'<b>+</b>'+o.tops.map(t=>it(t,o.got.includes(t))).join('');
+  $('kBeto').textContent='🎮 Tito ayuda ×'+kBeto;$('kBeto').disabled=kBeto<=0;
+}
+function kAddPlate(k){const s=document.createElement('span');s.textContent=ING_E[k];$('kPlate').appendChild(s)}
+function kTap(k){
+  if(kState!=='play'||!kOrder)return;const o=kOrder;
+  if(k==='bolillo'||k==='hotdog'){
+    if(o.hasBase){kMsg('¡Ya tiene pan!');sfx.thud();return}
+    if(k!==o.base){kMsg(o.base==='bolillo'?'¡Pidió torta, no hot dog!':'¡Pidió hot dog, no torta!');kWrong();return}
+    o.hasBase=true;kAddPlate(k);sfx.waka();kRender();kCheck();return}
+  if(!o.hasBase){kMsg('¡Primero el pan! 🥖🌭');sfx.thud();return}
+  if(o.got.includes(k)){kMsg('¡Ese ya se lo pusiste!');sfx.thud();return}
+  if(!o.tops.includes(k)){kMsg('¡Ese no lo pidió! 🙅');kWrong();return}
+  o.got.push(k);kAddPlate(k);sfx.waka();kRender();kCheck();
+}
+function kWrong(){kPat=Math.max(.5,kPat-1.5);sfx.thud();if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}}
+function kCheck(){
+  const o=kOrder;if(!o.hasBase||o.got.length<o.tops.length)return;
+  kServed++;const tip=Math.ceil(kPat/kPatMax*5);kTips+=tip;sfx.bonus();
+  kMsg(kRound===2?'¡Ñam! Este mapache está feliz 👑':'¡Gracias! Propina +'+tip+' 🪙');
+  kOrder=null;kRender();$('kCust').classList.remove('in');kState='wait';
+  if(kServed>=kGoal){kNextT=1.3;kState='clear';Music.stop();setTimeout(()=>sfx.clear(),300)}else kNextT=1;
+}
+function kBetoHelp(){
+  if(kState!=='play'||!kOrder||kBeto<=0)return;const o=kOrder;kBeto--;
+  sfx.star();kMsg('🎮 ¡Combo de Tito!');
+  if(!o.hasBase){o.hasBase=true;kAddPlate(o.base)}else{const t=o.tops.find(x=>!o.got.includes(x));if(t){o.got.push(t);kAddPlate(t)}}
+  kPat=Math.min(kPatMax,kPat+2);kRender();kCheck();
+}
+function kTrash(){if(kState!=='play'||!kOrder)return;kOrder.got=[];kOrder.hasBase=false;$('kPlate').innerHTML='';kMsg('¡Plato nuevo!');kRender()}
+function updCook(dt){
+  if(kMsgT>0){kMsgT-=dt;if(kMsgT<=0)$('kMsg').classList.remove('on')}
+  if(kState==='ready'||kState==='wait'){kNextT-=dt;if(kNextT<=0)newOrder();return}
+  if(kState==='clear'){kNextT-=dt;if(kNextT<=0){kState='idle';cookWin()}return}
+  if(kState==='lost'){kNextT-=dt;if(kNextT<=0){kState='idle';cookLost()}return}
+  if(kState!=='play'||!kOrder)return;
+  kPat-=dt;
+  if(kRound===2&&!kSwapped&&kPat<kPatMax*.55){const o=kOrder,rest=o.tops.filter(t=>!o.got.includes(t)),out=TOPS.filter(t=>!o.tops.includes(t));
+    if(rest.length&&out.length){const a=rest[Math.floor(Math.random()*rest.length)],b=out[Math.floor(Math.random()*out.length)];o.tops[o.tops.indexOf(a)]=b;kSwapped=true;kPat+=2;kMsg('¡Mejor sin '+ING_N[a].toLowerCase()+', con '+ING_N[b].toLowerCase()+'!');sfx.ghost();kRender()}}
+  if(kPat<=0){kLives--;kStrikes++;sfx.die();kMsg('¡Se fue sin su comida! 😢');kOrder=null;kRender();$('kCust').classList.remove('in');$('kPlate').innerHTML='';
+    if(kLives<=0){kState='lost';kNextT=1.4;Music.stop()}else{kState='wait';kNextT=1.3}}
+}
+function cookHud(){
+  $('kLives').textContent='❤️'.repeat(Math.max(0,kLives));$('kServedTxt').textContent='🍽 '+kServed+'/'+kGoal;$('kTipsTxt').textContent='🪙 '+kTips;
+  const f=kOrder?Math.max(0,kPat/kPatMax):0;$('kPatBar').style.width=(f*100)+'%';
+  $('kPatTxt').textContent=kOrder?('⏳ '+Math.ceil(Math.max(0,kPat))+' s'):'';
+  $('kPatBar').classList.toggle('low',f<.3);
+  const vis=kOrder?'visible':'hidden';$('kBubble').style.visibility=vis;$('kPatW').style.visibility=vis;
+}
+function cookWin(){
+  const d=prog.diff,r=kRound,s=kStrikes===0?3:kStrikes===1?2:1;
+  prog.st2[d][3+r]=Math.max(prog.st2[d][3+r],s);save();
+  $('rTitle').textContent=r===2?'¡El Rey Mapache quedó lleno!':'¡Ronda '+(r+1)+' completada!';
+  $('rStars').innerHTML='';$('rImg').src='assets/beto_tito_puesto.jpg';$('rWho').textContent='Beto y Tito';
+  $('rTxt').textContent=r===2?'¡Lo logramos! Muy pronto: Las 5 del Día con Francisco 📺':COOK_WIN[r%3];
+  $('rInfo').innerHTML=`🍽 Clientes atendidos: <b>${kServed}</b> · Propinas: <b>${kTips}</b> 🪙`;
+  const b=[];if(r<2)b.push(['SIGUE CHENCHITO ▶',()=>openRun(r+1)]);b.push(['🔁 Repetir',()=>startCook(r),r<2?1:0],['🗺️ Mapa',goMap,1]);setBtns(b);
+  show('result');for(let k=0;k<s;k++)setTimeout(()=>{$('rStars').innerHTML=stars(k+1);sfx.star()},400+k*350);setTimeout(vozEso,450+s*350);
+}
+function cookLost(){
+  $('rTitle').textContent='¡Se nos juntaron los clientes!';$('rStars').innerHTML='';
+  $('rImg').src='assets/susto.jpg';$('rWho').textContent='El Gordito';
+  $('rTxt').textContent='¡Uy! Se fueron sin comer. Tip: primero el pan y luego lo que tenga el globito. ¡Y no olvides el control de Tito!';
+  $('rInfo').innerHTML=`Atendiste <b>${kServed}</b> de ${kGoal} clientes`;
+  setBtns([['🔁 REINTENTAR',()=>startCook(kRound)],['🗺️ Mapa',goMap,1]]);show('result');setTimeout(()=>voz('nopasa'),400);
+}
+function kTogglePause(){
+  if(kState==='paused'){kState=kPrev;$('kPauseOv').style.display='none';$('kPause').textContent='⏸';Music.start(prog.diff===2?140:124)}
+  else if(['play','ready','wait'].includes(kState)){kPrev=kState;kState='paused';$('kPauseOv').style.display='flex';$('kPause').textContent='▶';Music.stop()}
+}
+(function(){const g=$('kIng');ING.forEach(([k,e,n])=>{const b=document.createElement('button');b.className='kb';b.innerHTML=`<span>${e}</span><small>${n}</small>`;b.setAttribute('aria-label',n);
+  b.addEventListener('pointerdown',ev=>{ev.preventDefault();b.classList.add('on');kTap(k)});['pointerup','pointercancel','pointerleave'].forEach(x=>b.addEventListener(x,()=>b.classList.remove('on')));g.appendChild(b)})})();
+$('kBeto').onclick=kBetoHelp;$('kTrash').onclick=kTrash;
+$('kPause').onclick=kTogglePause;$('kRes').onclick=kTogglePause;
+$('kQuit').onclick=()=>{kState='idle';$('kPauseOv').style.display='none';$('kPause').textContent='⏸';goMap()};
+$('skip5').onclick=()=>{if(['play','ready','wait'].includes(kState)){kState='clear';kNextT=.1}};
+$('mute6').onclick=()=>{initAudio();setMute(!muted)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&['play','ready','wait'].includes(kState))kTogglePause()});
 
 /* =================== LOOP =================== */
 let last=performance.now();
@@ -1491,6 +1657,7 @@ function loop(now){
   if($('game').classList.contains('on')){if(state!=='paused'&&state!=='idle')update(dt);draw();hud()}
   else if($('plat').classList.contains('on')){if(pState!=='paused'&&pState!=='idle')updPlat(dt);drawPlat();pHud()}
   else if($('run').classList.contains('on')){if(rState!=='paused'&&rState!=='idle')updRun(dt);drawRun();runHud()}
+  else if($('cook').classList.contains('on')){if(kState!=='paused'&&kState!=='idle')updCook(dt);cookHud()}
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
