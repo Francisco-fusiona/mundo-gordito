@@ -160,6 +160,23 @@ img[src$="chen_corre.jpg"]{object-position:50% 80%}
 .kb{background:#fff8e6;border:3px solid #ffd21f;border-radius:16px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;touch-action:none;min-height:64px;box-shadow:0 4px 0 #b3830a}
 .kb span{font-size:30px;line-height:1.1}.kb small{font-size:11px;font-weight:900;color:#5b2b0a}.kb.on{transform:translateY(3px);box-shadow:0 1px 0 #b3830a}
 #kTools{display:flex;gap:10px;width:100%;max-width:520px}#kTools .btn{flex:1;font-size:17px;padding:11px 8px}#kBeto:disabled{opacity:.45}
+#qHud{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:13px;white-space:nowrap;gap:6px;padding:0 4px}
+.envivo{background:#d61f1f;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px}
+#qTv{width:100%;max-width:520px;display:flex;gap:10px;align-items:center;background:#1a1035;border:3px solid #ffd21f;border-radius:16px;padding:8px}
+#qTv img{width:min(22vw,88px);height:min(22vw,88px);border-radius:12px;object-fit:cover;object-position:50% 45%;flex:none}
+#qVs{display:none;flex:1;justify-content:center;font-family:'Luckiest Guy',system-ui;font-size:22px;color:#ffd21f}
+#qNumW{flex:1;display:flex;flex-direction:column;gap:6px}#qNum{font-weight:900;color:#d9d2ff;font-size:13px}
+#qBarW{position:relative;height:22px;background:#ffffff22;border-radius:11px;overflow:hidden}#qBar{height:100%;width:100%;background:#2ecc71;transition:width .1s linear}#qBar.low{background:#ff5a3c}
+#qTime{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;text-shadow:0 1px 2px #000}
+#qQ{width:100%;max-width:520px;background:#fff;color:#1a1035;border-radius:16px;padding:14px;font-size:19px;font-weight:900;text-align:center;line-height:1.3;border-bottom:6px solid #d61f1f}
+#qOpts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px}
+.qb{display:flex;align-items:center;gap:8px;background:#2b1d5a;color:#fff;border:3px solid #ffd21f88;border-radius:14px;padding:12px 10px;font-size:16px;font-weight:800;text-align:left;min-height:60px;cursor:pointer}
+.qb b{flex:none;width:28px;height:28px;border-radius:50%;background:#ffd21f;color:#8a1010;display:flex;align-items:center;justify-content:center;font-size:15px}
+.qb.ok{background:#1b8a3a;border-color:#fff}.qb.bad{background:#8a1a1a;border-color:#fff}.qb.off{opacity:.3}.qb:disabled{cursor:default}
+#qMapMsg{min-height:18px;font-weight:900;color:#ffd21f;font-size:14px;text-align:center}
+#qFb{display:none;width:100%;max-width:520px;background:#fff8e6;color:#3a1d0a;border-radius:16px;padding:10px 12px;gap:10px;align-items:center}
+#qFb.on{display:flex}#qFbWho{color:#d61f1f;font-size:11px;font-weight:900;letter-spacing:1px}#qFbTxt{font-weight:800;font-size:15px}#qFbTxt small{font-weight:700;color:#6b4b2a;font-size:13px}
+#qTools{display:flex;gap:10px;width:100%;max-width:520px}#qTools .btn{flex:1;font-size:16px;padding:10px 8px}#qHelp:disabled{opacity:.45}
 #pauseOv{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(12,7,32,.86);border-radius:10px;gap:12px}
 #pad{display:grid;gap:8px;touch-action:none;width:100%;max-width:440px;justify-content:center;align-items:stretch}
 #pad .pb{font-size:32px;border-width:3px;border-radius:18px}
@@ -291,6 +308,17 @@ input.name{font-family:inherit;font-weight:900;font-size:18px;padding:12px 14px;
   </div>
   <div id="kIng"></div>
   <div id="kTools"><button class="btn" id="kBeto">🎮 Tito ayuda</button><button class="btn sec" id="kTrash">🗑 Plato nuevo</button></div>
+</section>
+
+<!-- LAS 5 DEL DIA (TEMPORADA 2) -->
+<section class="screen" id="quiz">
+  <div id="qHud"><span class="envivo">🔴 EN VIVO</span><span>Ronda <b id="qStageN">1</b></span><span id="qScore"></span><span><button class="mini" id="mute7">🔊</button> <button class="mini dev" id="skip6" style="display:none">⏭</button> <button class="mini" id="qExit" aria-label="Salir">✖</button></span></div>
+  <div id="qTv"><img src="assets/noticia.jpg" alt="Francisco en el noticiero"><div id="qNumW"><span id="qNum">Las 5 del Día</span><div id="qBarW"><div id="qBar"></div><div id="qTime"></div></div><div id="qVs"><span id="qVsTxt"></span></div></div></div>
+  <div id="qQ"></div>
+  <div id="qMapMsg"></div>
+  <div id="qOpts"></div>
+  <div id="qFb"><div style="flex:1"><div id="qFbWho"></div><div id="qFbTxt"></div></div><button class="btn" id="qNext" style="font-size:20px;padding:10px 16px" aria-label="Siguiente pregunta">▶</button></div>
+  <div id="qTools"><button class="btn sec" id="qHelp">📞 Chenchito</button></div>
 </section>
 
 <!-- RESULTADO -->
@@ -523,6 +551,7 @@ function guiaHTML(w){const play=(prog.ctrl||'play')==='play';const r=(k,t)=>'<di
  if(w===0||w===undefined){h+='<div class="gsec">🐶 Laberinto (Canelita)</div>'+r('▲ ◀ ▼ ▶','Toca una flecha <b>una vez</b> y el Gordito camina solo hacia allá. No tienes que dejarla apretada.')+r('👆 deslizar','También puedes deslizar el dedo sobre el laberinto.')+r('❚❚',play?'El botón redondo pone <b>pausa</b>.':'El botón de arriba pone <b>pausa</b>.')+'<div class="gm">Cómete todos los puntitos y esquiva a los mapaches 🦝. Los premios 🦴 🍦 ❤️ te ayudan.</div>'}
  if(w===1||w===undefined){h+='<div class="gsec">🐱 Cuaderno (Melito)</div>'+r('👆 tocar','Toca la respuesta correcta. Si fallas, Chenchito te explica y sigues.')}
  if(w===2||w===undefined){h+='<div class="gsec">😺 Escaleras (Candy)</div>'+r('◀ ▶','<b>Déjalo apretado</b> para caminar.')+r('▲ ▼','Párate frente a una escalera y sube o baja.')+r('SALTA','Brinca los barriles que ruedan.')+'<div class="gm">Llega hasta arriba con Candy. La bandera 🚩 guarda tu avance.</div>'}
+ if(w===5||(w===undefined&&t2Visible())){h+='<div class="gsec">📺 Las 5 del Día (Francisco)</div>'+r('A B C D','Toca la respuesta antes de que se acabe el tiempo ⏳. Si fallas, Francisco te dice la buena.')+r('📞','Chenchito quita dos respuestas equivocadas.')+'<div class="gm">En la ronda del jefe, contesta antes que el Rey Mapache 👑.</div>'}
  if(w===4||(w===undefined&&t2Visible())){h+='<div class="gsec">🌭 Cocina (Beto y Tito)</div>'+r('🥖 🌭','Toca <b>primero el pan</b>: bolillo para torta o hot dog.')+r('🧀 🍅 🥑','Luego pon lo que dice el globito del cliente, en el orden que quieras.')+r('🎮','El control de Tito pone un ingrediente por ti.')+'<div class="gm">Si la barra ⏳ se acaba, el cliente se va sin comer. ¡Atiende rápido!</div>'}
  if(w===3||(w===undefined&&t2Visible())){h+='<div class="gsec">🏃 Carrera (Chenchito)</div>'+r('◀ ▶','Cambia de carril. También puedes deslizar el dedo a los lados.')+r('SALTA','Brinca las <b>vallas</b> rojas y blancas (o desliza hacia arriba).')+'<div class="gm">A los mapaches 🦝 no se les brinca: ¡esquívalos! Junta estrellas ⭐ y llega a la meta.</div>'}
  h+='<div class="note" style="color:#6b4b2a">¿Prefieres otros botones? En el mapa toca <b>🎮 Controles</b> para cambiar entre Play y Atari.</div>';return h}
@@ -530,7 +559,7 @@ let guiaNext=null;
 function showGuia(w,next){$('gBody').innerHTML=guiaHTML(w);guiaNext=next||null;$('guia').classList.add('on')}
 $('gOk').onclick=()=>{$('guia').classList.remove('on');sfx.star();const f=guiaNext;guiaNext=null;if(f)f()};
 $('bGuia').onclick=()=>showGuia();
-function goStage(){if(curWorld===3){startRun(curRound);return}if(curWorld===4){startCook(curRound);return}if(curWorld===0)startStage(curStage);else if(curWorld===1)startCuaderno(curStage);else startPlat(curStage)}
+function goStage(){if(curWorld===3){startRun(curRound);return}if(curWorld===4){startCook(curRound);return}if(curWorld===5){startQuiz(curRound);return}if(curWorld===0)startStage(curStage);else if(curWorld===1)startCuaderno(curStage);else startPlat(curStage)}
 $('dGo').onclick=()=>{$('dVid').pause();initAudio();prog.g=prog.g||{};if(curWorld!==1&&!prog.g[curWorld]){prog.g[curWorld]=1;save();showGuia(curWorld,goStage)}else goStage()};
 
 /* =================== MOTOR DEL LABERINTO =================== */
@@ -1514,11 +1543,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&(rState===
 function renderT2(){
   if(!t2Visible())return;const d=prog.diff,w=$('worlds');
   const h=document.createElement('div');h.className='t2h';h.textContent='⭐ TEMPORADA 2 · ¡NUEVO!';w.appendChild(h);
-  const T2W=[{pic:'chen_corre',name:'Chenchito · La Carrera',sub:'Mundo 4 · Corre por el barrio 🏃',open:openRun},{pic:'beto_tito_puesto',name:'Beto y Tito · La Cocina Loca',sub:'Mundo 5 · Arma los pedidos 🌭',open:openCook}];
-  const st=prog.st2[d],isOp=k=>prog.dev||k===0||(k<3?st[k+2]>0:st[k-3]>0);
+  const T2W=[{pic:'chen_corre',name:'Chenchito · La Carrera',sub:'Mundo 4 · Corre por el barrio 🏃',open:openRun},{pic:'beto_tito_puesto',name:'Beto y Tito · La Cocina Loca',sub:'Mundo 5 · Arma los pedidos 🌭',open:openCook},{pic:'noticia',name:'Francisco · Las 5 del Día',sub:'Mundo 6 · Trivia del noticiero 📺',open:openQuiz}];
+  const st=prog.st2[d],isOp=k=>prog.dev||k===0||(k<3?st[k+5]>0:st[k-3]>0);
   T2W.forEach((W,wi)=>{
     const c=document.createElement('div');const op0=isOp(wi*3);c.className='card'+(op0?'':' off');
-    c.innerHTML=`<img class="thumb" src="assets/${W.pic}.jpg" alt="" style="object-position:50% 70%"><div style="flex:1"><h3>${W.name}</h3><p>${W.sub} · ${DIFFS[d].e} ${DIFFS[d].n}</p><div class="stages"></div>${op0?'':'<p style="color:#ffd21f;font-weight:900;margin-top:6px">🔒 Pasa la ronda 1 de Chenchito</p>'}</div>`;
+    c.innerHTML=`<img class="thumb" src="assets/${W.pic}.jpg" alt="" style="object-position:50% ${wi===2?'40%':'70%'}"><div style="flex:1"><h3>${W.name}</h3><p>${W.sub} · ${DIFFS[d].e} ${DIFFS[d].n}</p><div class="stages"></div>${op0?'':'<p style="color:#ffd21f;font-weight:900;margin-top:6px">🔒 Pasa la ronda 1 de '+(wi===1?'Chenchito':'Beto y Tito')+'</p>'}</div>`;
     w.appendChild(c);const sts=c.querySelector('.stages');
     for(let r=0;r<3;r++){const k=wi*3+r,op=isOp(k),s=st[k];
       const b=document.createElement('button');b.className='sb'+(op?'':' lock');
@@ -1625,9 +1654,9 @@ function cookWin(){
   prog.st2[d][3+r]=Math.max(prog.st2[d][3+r],s);save();
   $('rTitle').textContent=r===2?'¡El Rey Mapache quedó lleno!':'¡Ronda '+(r+1)+' completada!';
   $('rStars').innerHTML='';$('rImg').src='assets/beto_tito_puesto.jpg';$('rWho').textContent='Beto y Tito';
-  $('rTxt').textContent=r===2?'¡Lo logramos! Muy pronto: Las 5 del Día con Francisco 📺':COOK_WIN[r%3];
+  $('rTxt').textContent=r===2?'¡Lo logramos! Pero el Rey Mapache se fue a concursar a Las 5 del Día… ¡vamos con Francisco! 📺':COOK_WIN[r%3];
   $('rInfo').innerHTML=`🍽 Clientes atendidos: <b>${kServed}</b> · Propinas: <b>${kTips}</b> 🪙`;
-  const b=[];if(r<2)b.push(['SIGUE CHENCHITO ▶',()=>openRun(r+1)]);b.push(['🔁 Repetir',()=>startCook(r),r<2?1:0],['🗺️ Mapa',goMap,1]);setBtns(b);
+  setBtns([['SIGUE FRANCISCO ▶',()=>openQuiz(r)],['🔁 Repetir',()=>startCook(r),1],['🗺️ Mapa',goMap,1]]);
   show('result');for(let k=0;k<s;k++)setTimeout(()=>{$('rStars').innerHTML=stars(k+1);sfx.star()},400+k*350);setTimeout(vozEso,450+s*350);
 }
 function cookLost(){
@@ -1650,6 +1679,144 @@ $('skip5').onclick=()=>{if(['play','ready','wait'].includes(kState)){kState='cle
 $('mute6').onclick=()=>{initAudio();setMute(!muted)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&['play','ready','wait'].includes(kState))kTogglePause()});
 
+/* =================== MUNDO 6: LAS 5 DEL DÍA =================== */
+const QZ_ST=[
+ {img:'noticia',who:'Francisco',txt:'¡Buenas, buenas! Bienvenidos a Las 5 del Día. Te hago 5 preguntas y tú contestas. Si no te la sabes, aquí mismo la aprendes.'},
+ {img:'noticia',who:'Francisco',txt:'¡Segunda emisión! Ahora las preguntas vienen más picositas. Si te atoras, Chenchito te ayuda a quitar dos respuestas.'},
+ {img:'mapaches',who:'Francisco',txt:'¡Tenemos un concursante especial: el Rey Mapache 👑! Contesta antes que él. El que tenga más puntos se lleva el programa.'}
+];
+const QZ1=[
+ ['¿De qué planta sale el chocolate?',['Cacao','Café','Vainilla','Caña'],'Los mayas y los mexicas ya tomaban bebidas de cacao hace cientos de años.'],
+ ['¿Qué animal aparece en el escudo de la bandera de México?',['Águila','Jaguar','Colibrí','Búho'],'Es un águila sobre un nopal comiéndose una serpiente.'],
+ ['¿Cuántas patas tiene una araña?',['8','6','10','4'],'Las arañas tienen 8 patas; los insectos tienen 6.'],
+ ['¿Cuál es el planeta más grande del sistema solar?',['Júpiter','Saturno','La Tierra','Marte'],'En Júpiter cabrían más de mil planetas Tierra.'],
+ ['¿Qué cerro famoso se ve desde Monterrey?',['Cerro de la Silla','Popocatépetl','Pico de Orizaba','Cerro del Cubilete'],'El Cerro de la Silla es el símbolo de Monterrey.'],
+ ['¿Cuál es el ingrediente principal del guacamole?',['Aguacate','Tomate verde','Chile poblano','Pepino'],'El aguacate es originario de México y Centroamérica.'],
+ ['¿Cuál es el animal más grande del mundo?',['Ballena azul','Elefante','Jirafa','Tiburón blanco'],'La ballena azul puede medir más de 25 metros.'],
+ ['Si mezclas azul y amarillo, ¿qué color sale?',['Verde','Morado','Naranja','Café'],'Azul + amarillo = verde.'],
+ ['¿Cuántos colores tiene la bandera de México?',['3','2','4','5'],'Verde, blanco y rojo.'],
+ ['¿Qué planeta es conocido como el planeta rojo?',['Marte','Venus','Mercurio','Neptuno'],'Marte se ve rojo por el óxido de hierro de su suelo.'],
+ ['¿Cuál es el océano más grande?',['Pacífico','Atlántico','Índico','Ártico'],'El océano Pacífico es más grande que todos los continentes juntos.'],
+ ['¿Qué hacen las abejas?',['Miel','Leche','Seda','Algodón'],'Las abejas hacen miel con el néctar de las flores.'],
+ ['¿Cuántos minutos tiene una hora?',['60','100','30','24'],'Una hora tiene 60 minutos y un minuto, 60 segundos.'],
+ ['¿Qué palabra viene del náhuatl, la lengua de los mexicas?',['Chocolate','Mesa','Perro','Ventana'],'Chocolate, tomate, aguacate y chile vienen del náhuatl.'],
+ ['¿Cuántos lados tiene un triángulo?',['3','4','5','6'],'Tri quiere decir tres.'],
+ ['¿Qué necesitan las plantas para hacer su comida?',['Luz del sol','Leche','Arena','Sal'],'Con la luz del sol, agua y aire las plantas fabrican su alimento.']
+];
+const QZ2=[
+ ['¿En qué país nació la pizza como la conocemos?',['Italia','Francia','Estados Unidos','Grecia'],'La pizza moderna nació en Nápoles, Italia.'],
+ ['¿Cuántas entidades federativas tiene México?',['32','30','28','35'],'Son 31 estados más la Ciudad de México.'],
+ ['¿Qué cultura construyó Chichén Itzá?',['Maya','Olmeca','Tolteca','Zapoteca'],'Chichén Itzá está en Yucatán y fue una gran ciudad maya.'],
+ ['¿Cuál es la capital de Nuevo León?',['Monterrey','Saltillo','Guadalajara','Chihuahua'],'Monterrey, la Sultana del Norte.'],
+ ['¿Qué planeta tiene los anillos más famosos?',['Saturno','Júpiter','Urano','Marte'],'Los anillos de Saturno están hechos de hielo y roca.'],
+ ['¿Cuántos huesos tiene una persona adulta?',['206','106','306','56'],'Los bebés nacen con más, y luego algunos se unen.'],
+ ['¿De qué país es originario el sushi?',['Japón','China','Corea','Tailandia'],'El sushi es uno de los platillos más famosos de Japón.'],
+ ['¿Qué instrumento tiene 88 teclas?',['Piano','Guitarra','Violín','Trompeta'],'Un piano normal tiene 88 teclas blancas y negras.'],
+ ['¿Qué mamífero puede volar?',['Murciélago','Pingüino','Búho','Colibrí'],'El murciélago es el único mamífero que vuela de verdad.'],
+ ['¿En qué año llegó el ser humano a la Luna?',['1969','1959','1979','1989'],'Fue la misión Apolo 11, en julio de 1969.'],
+ ['¿Qué vitamina nos ayuda a producir el sol?',['Vitamina D','Vitamina C','Vitamina A','Vitamina B12'],'Un ratito de sol ayuda al cuerpo a fabricar vitamina D.'],
+ ['¿Qué se conmemora el 16 de septiembre en México?',['La Independencia','La Revolución','El Día de Muertos','La Batalla de Puebla'],'En 1810 comenzó la lucha por la Independencia.'],
+ ['La vainilla es originaria de México. ¿De qué tipo de planta sale?',['Orquídea','Cactus','Palma','Árbol de cacao'],'La vainilla es el fruto de una orquídea de Veracruz.'],
+ ['¿De dónde es originario el ajolote?',['Xochimilco','Cancún','Monterrey','Tijuana'],'El ajolote vive en los canales de Xochimilco y está en peligro.'],
+ ['¿Cuál es el hueso más largo del cuerpo?',['Fémur','Húmero','Costilla','Columna'],'El fémur es el hueso del muslo.'],
+ ['¿Cuál es el continente más grande?',['Asia','África','América','Europa'],'Asia es el continente más grande y con más gente.']
+];
+const QZ3=[
+ ['¿Qué científica ganó dos premios Nobel?',['Marie Curie','Frida Kahlo','Ada Lovelace','Jane Goodall'],'Marie Curie ganó el Nobel de Física y el de Química.'],
+ ['¿Cuál es el animal terrestre más rápido?',['Guepardo','León','Caballo','Avestruz'],'El guepardo puede correr a más de 100 km por hora.'],
+ ['¿Cuál es la montaña más alta del mundo?',['Everest','Aconcagua','Kilimanjaro','Pico de Orizaba'],'El Everest mide casi 8,850 metros.'],
+ ['¿Qué pueblo fundó la gran ciudad de Tenochtitlan?',['Los mexicas','Los mayas','Los olmecas','Los incas'],'Tenochtitlan estaba donde hoy es la Ciudad de México.'],
+ ['¿Cuántos planetas hay en el sistema solar?',['8','9','7','10'],'Desde 2006 Plutón se considera planeta enano.'],
+ ['¿Qué órgano bombea la sangre por el cuerpo?',['El corazón','Los pulmones','El estómago','El hígado'],'El corazón late unas 100 mil veces al día.'],
+ ['¿Qué sueltan las plantas que nosotros respiramos?',['Oxígeno','Humo','Vapor de sal','Gas de cocina'],'Las plantas toman dióxido de carbono y sueltan oxígeno.'],
+ ['¿Cuál es el desierto más grande de México?',['Desierto de Chihuahua','Desierto del Sahara','Desierto de Atacama','Desierto de Gobi'],'El Desierto de Chihuahua también llega a Estados Unidos.'],
+ ['¿Qué pintora mexicana es famosa por sus autorretratos?',['Frida Kahlo','Marie Curie','Sor Juana','Gabriela Mistral'],'Frida Kahlo pintó muchos autorretratos llenos de color.'],
+ ['¿Cuántas horas tiene un día?',['24','12','36','48'],'La Tierra tarda unas 24 horas en dar una vuelta sobre sí misma.']
+];
+const QZ_OK=['¡Correctísimo!','¡Eso, así se informa!','¡Muy bien! Te la sabías.','¡Bravo! Punto para ti.'];
+let qState='idle',qRound=0,qList=[],qIdx=0,qOk=0,qT=0,qTMax=15,qHelp=1,qAns=null,qMap=0,qMapT=0,qMapDone=false,qBusy=false,qNextT=0;
+function openQuiz(r){
+  curWorld=5;curRound=r;const s=QZ_ST[r];
+  $('dTitle').textContent=(r===2?'Ronda 3 · ¡Jefe! 👑':'Ronda '+(r+1))+' · Francisco';
+  $('dVid').pause();$('dVid').style.display='none';const im=$('dImg');im.style.display='';im.className='a-flota';
+  im.src='assets/'+s.img+'.jpg';$('dWho').textContent=s.who;$('dTxt').textContent=s.txt;show('dialogo');
+}
+function startQuiz(r){
+  qRound=r;const d=prog.diff;const pool=r===0?QZ1:r===1?QZ2:QZ2.concat(QZ3).concat(d===2?QZ3:[]);
+  const n=r===2?7:5;qList=pool.slice().sort(()=>Math.random()-.5).slice(0,n);
+  qIdx=0;qOk=0;qMap=0;qHelp=d===0?2:1;qTMax=[20,15,11][d]+(r===2?2:0);
+  $('qStageN').textContent=r===2?'👑':(r+1);$('qVs').style.display=r===2?'flex':'none';
+  song.pause();Music.stop();show('quiz');qState='ready';qNextT=1.3;$('qQ').textContent='¡Arranca el programa!';$('qOpts').innerHTML='';$('qFb').classList.remove('on');
+  voz('vamos');setTimeout(()=>Music.start(d===2?128:116),300);qHud();
+}
+function qShow(){
+  const [q,opts,dato]=qList[qIdx];qAns=opts[0];qBusy=false;qMapDone=false;
+  const d=prog.diff;qMapT=qRound===2?qTMax*(.35+Math.random()*.5)*[1.3,1,.8][d]:1e9;
+  $('qNum').textContent='Pregunta '+(qIdx+1)+' de '+qList.length;$('qQ').textContent=q;$('qFb').classList.remove('on');$('qMapMsg').textContent='';
+  const o=$('qOpts');o.innerHTML='';
+  opts.slice().sort(()=>Math.random()-.5).forEach((t,i)=>{const b=document.createElement('button');b.className='qb';b.innerHTML=`<b>${'ABCD'[i]}</b><span>${t}</span>`;b.dataset.t=t;b.onclick=()=>qPick(b);o.appendChild(b)});
+  qT=qTMax;qState='play';$('qHelp').disabled=qHelp<=0;$('qHelp').textContent='📞 Chenchito ×'+qHelp;sfx.go();
+}
+function qReveal(okPlayer,msg){
+  qState='show';qBusy=true;
+  document.querySelectorAll('#qOpts .qb').forEach(b=>{b.disabled=true;if(b.dataset.t===qAns){b.classList.add('ok');b.querySelector('b').textContent='✔'}});
+  const dato=qList[qIdx][2];
+  $('qFbWho').textContent='Francisco';$('qFbTxt').innerHTML=msg+'<br><small>'+dato+'</small>';$('qFb').classList.add('on');
+}
+function qPick(b){
+  if(qState!=='play')return;const ok=b.dataset.t===qAns;
+  if(ok){qOk++;sfx.bonus();b.classList.add('ok');qReveal(true,QZ_OK[qIdx%4])}
+  else{sfx.thud();b.classList.add('bad');b.querySelector('b').textContent='✖';qReveal(false,'¡Uy! La buena era: <b>'+qAns+'</b>')}
+  qHud();
+}
+function qHelpUse(){
+  if(qState!=='play'||qHelp<=0)return;qHelp--;$('qHelp').textContent='📞 Chenchito ×'+qHelp;$('qHelp').disabled=true;sfx.star();
+  const bad=[...document.querySelectorAll('#qOpts .qb')].filter(b=>b.dataset.t!==qAns&&!b.disabled).sort(()=>Math.random()-.5).slice(0,2);
+  bad.forEach(b=>{b.disabled=true;b.classList.add('off')});$('qMapMsg').textContent='📞 Chenchito quitó dos respuestas 😉';
+}
+function qNext(){
+  if(qState!=='show')return;qIdx++;
+  if(qIdx>=qList.length){qState='idle';quizEnd();return}
+  qShow();
+}
+function updQuiz(dt){
+  if(qState==='ready'){qNextT-=dt;if(qNextT<=0)qShow();return}
+  if(qState!=='play')return;
+  qT-=dt;
+  if(qRound===2&&!qMapDone&&qTMax-qT>=qMapT){qMapDone=true;const d=prog.diff;
+    if(Math.random()<[.45,.55,.65][d]){qMap++;sfx.ghost();qHud();qReveal(false,'¡El Rey Mapache 👑 contestó primero! La buena era: <b>'+qAns+'</b>')}
+    else{sfx.thud();$('qMapMsg').textContent='👑 El Rey Mapache se equivocó… ¡tu turno!'}}
+  if(qState==='play'&&qT<=0){sfx.thud();qReveal(false,'¡Se acabó el tiempo! La buena era: <b>'+qAns+'</b>')}
+}
+function qHud(){
+  $('qScore').textContent='✔ '+qOk+'/'+(qList.length||5);
+  $('qVsTxt').textContent='Tú '+qOk+'  –  '+qMap+' 👑';
+  const f=qState==='play'?Math.max(0,qT/qTMax):qState==='show'?0:1;$('qBar').style.width=(f*100)+'%';$('qBar').classList.toggle('low',f<.3);
+  $('qTime').textContent=qState==='play'?'⏳ '+Math.ceil(Math.max(0,qT))+' s':'';
+}
+function quizEnd(){
+  const d=prog.diff,r=qRound,n=qList.length;Music.stop();
+  const need=r===2?qMap+1:[3,3,4][d];const win=r===2?qOk>qMap:qOk>=need;
+  if(!win){
+    $('rTitle').textContent=r===2?'¡El Rey Mapache ganó el programa!':'¡Casi! Faltaron respuestas';$('rStars').innerHTML='';
+    $('rImg').src='assets/noticia.jpg';$('rWho').textContent='Francisco';
+    $('rTxt').textContent='No pasa nada: ya aprendiste las respuestas. ¡Vuelve a intentarlo y verás que sale!';
+    $('rInfo').innerHTML=r===2?`Tú <b>${qOk}</b> – <b>${qMap}</b> Rey Mapache`:`Contestaste bien <b>${qOk}</b> de ${n} · Necesitas ${need}`;
+    setBtns([['🔁 REINTENTAR',()=>startQuiz(r)],['🗺️ Mapa',goMap,1]]);show('result');setTimeout(()=>voz('nopasa'),400);return}
+  const miss=n-qOk,s=miss===0?3:miss===1?2:1;
+  prog.st2[d][6+r]=Math.max(prog.st2[d][6+r],s);save();
+  $('rTitle').textContent=r===2?'¡GANASTE LAS 5 DEL DÍA! 📺':'¡Programa terminado!';
+  $('rStars').innerHTML='';$('rImg').src='assets/noticia.jpg';$('rWho').textContent='Francisco';
+  $('rTxt').textContent=r===2?'¡Le ganaste al Rey Mapache y terminaste la Temporada 2! Gracias por ver Las 5 del Día. ¡Nos vemos en la Temporada 3!':['¡Qué bien informado estás! Así da gusto hacer el noticiero.','¡Excelente emisión! Ya eres todo un experto.'][r];
+  $('rInfo').innerHTML=r===2?`Tú <b>${qOk}</b> – <b>${qMap}</b> Rey Mapache`:`Contestaste bien <b>${qOk}</b> de ${n}`;
+  const b=[];if(r<2)b.push(['SIGUE CHENCHITO ▶',()=>openRun(r+1)]);b.push(['🔁 Repetir',()=>startQuiz(r),r<2?1:0],['🗺️ Mapa',goMap,1]);setBtns(b);
+  show('result');for(let k=0;k<s;k++)setTimeout(()=>{$('rStars').innerHTML=stars(k+1);sfx.star()},400+k*350);setTimeout(r===2?()=>voz('campeon'):vozEso,450+s*350);
+}
+$('qHelp').onclick=qHelpUse;$('qNext').onclick=qNext;
+$('qExit').onclick=()=>{qState='idle';Music.stop();goMap()};
+$('skip6').onclick=()=>{if(qState==='play'||qState==='show'||qState==='ready'){qOk=qList.length;qMap=0;qState='idle';quizEnd()}};
+$('mute7').onclick=()=>{initAudio();setMute(!muted)};
+
 /* =================== LOOP =================== */
 let last=performance.now();
 function loop(now){
@@ -1658,6 +1825,7 @@ function loop(now){
   else if($('plat').classList.contains('on')){if(pState!=='paused'&&pState!=='idle')updPlat(dt);drawPlat();pHud()}
   else if($('run').classList.contains('on')){if(rState!=='paused'&&rState!=='idle')updRun(dt);drawRun();runHud()}
   else if($('cook').classList.contains('on')){if(kState!=='paused'&&kState!=='idle')updCook(dt);cookHud()}
+  else if($('quiz').classList.contains('on')){updQuiz(dt);qHud()}
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
